@@ -1,16 +1,23 @@
+ 
 pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Code fetched from GitHub'
+                echo 'Source code fetched from GitHub'
             }
         }
 
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
-                echo 'Building Todo Application'
+                sh 'npm install'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t todo-app:v1 .'
             }
         }
     }
