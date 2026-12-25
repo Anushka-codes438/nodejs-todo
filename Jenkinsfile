@@ -13,6 +13,11 @@
                 sh 'docker build -t todo-app:v1 .'
             }
         }
+        stage('Trivy Scan') {
+         steps {
+        sh 'trivy image todo-app:v1'
+           }
+        }
         stage('Docker Push'){
             steps{
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKER_USERNAME', passwordVariable: 'DOCKER_PASSWORD')]) {
