@@ -19,6 +19,7 @@
                 -Dsonar.organization=anushka-codes438 \
                 -Dsonar.projectName=nodejs-todo \
                 -Dsonar.sources=.
+                -Dsonar.nodejs.executable=/var/lib/jenkins/.sonar/js/node-runtime/linux-x64/node
             '''
         }
     }
