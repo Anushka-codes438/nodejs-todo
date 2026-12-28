@@ -7,6 +7,19 @@
                 checkout scm
             }
         }
+        stage('SonarQube Analysis') {
+      steps {
+        withSonarQubeEnv('SonarCloud') {
+            sh '''
+                sonar-scanner \
+                -Dsonar.projectKey=Anushka-codes438_nodejs-todo \
+                -Dsonar.organization=anushka-codes438 \
+                -Dsonar.projectName=nodejs-todo \
+                -Dsonar.sources=.
+            '''
+        }
+    }
+}
 
         stage('Docker Build') {
             steps {
